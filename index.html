@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Job Tracker</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Job Tracker</h1>
+    <button id="newBtn" class="btn primary" type="button">+ New application</button>
+  </header>
+
+  <main>
+    <section id="stats" class="stats" aria-label="Pipeline summary"></section>
+    <section id="reminders" class="reminders" aria-label="Follow-up reminders" hidden></section>
+
+    <section class="toolbar">
+      <div id="statusTabs" class="tabs" role="group" aria-label="Filter by status"></div>
+      <input id="search" type="search" placeholder="Search company, role or notes" aria-label="Search applications" />
+    </section>
+
+    <ul id="list" class="list"></ul>
+    <p id="empty" class="empty" hidden>No applications match. Add your first one with the button above.</p>
+  </main>
+
+  <dialog id="formDialog" aria-labelledby="formTitle">
+    <form id="appForm" novalidate>
+      <h2 id="formTitle">New application</h2>
+
+      <label>Company
+        <input name="company" required maxlength="100" autocomplete="off" />
+        <span class="field-error" data-error-for="company"></span>
+      </label>
+
+      <label>Role
+        <input name="role" required maxlength="100" autocomplete="off" />
+        <span class="field-error" data-error-for="role"></span>
+      </label>
+
+      <label>Status
+        <select name="status"></select>
+        <span class="field-error" data-error-for="status"></span>
+      </label>
+
+      <div class="row">
+        <label>Applied on
+          <input name="appliedOn" type="date" />
+          <span class="field-error" data-error-for="appliedOn"></span>
+        </label>
+        <label>Follow up on
+          <input name="followUpOn" type="date" />
+          <span class="field-error" data-error-for="followUpOn"></span>
+        </label>
+      </div>
+
+      <label>Job posting URL
+        <input name="url" type="url" placeholder="https://..." maxlength="500" />
+        <span class="field-error" data-error-for="url"></span>
+      </label>
+
+      <label>Notes
+        <textarea name="notes" rows="4" maxlength="2000"></textarea>
+        <span class="field-error" data-error-for="notes"></span>
+      </label>
+
+      <p class="form-error" id="formError" role="alert"></p>
+
+      <div class="actions">
+        <button type="button" class="btn" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn primary" id="saveBtn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
